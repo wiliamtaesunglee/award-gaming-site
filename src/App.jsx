@@ -1,8 +1,10 @@
+import { Hero } from "./components/Hero"
+
 function App() {
 
   return (
-    <main>
-      <h1 className='text-5xl text-violet-300'>awards</h1>
+    <main className="relative min-h-screen w-screen">
+      <Hero />
     </main>
   )
 }
