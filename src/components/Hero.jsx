@@ -43,6 +43,18 @@ export const Hero = () => {
           <video
             ref={nextVdRef}
             src={getVideosSrc(currentIndex)}
+            loop
+            muted
+            id="next-video"
+            className="absolute-center invisible absolute z-20 size-64 object-cover object-center"
+          />
+
+          <video
+            src={getVideosSrc(currentIndex === totalVideos - 1 ? 1 : currentIndex)}
+            autoPlay
+            loop
+            muted
+            className="absolute left-0 top-0 size-full object-cover object-center"
           />
         </div>
       </div>
