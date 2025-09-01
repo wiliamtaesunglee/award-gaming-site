@@ -1,4 +1,4 @@
-import { Button } from "./components/Button"
+import { About } from "./components/About"
 import { Hero } from "./components/Hero"
 
 function App() {
@@ -6,7 +6,7 @@ function App() {
   return (
     <main className="relative min-h-screen w-screen">
       <Hero />
-      <Button />
+      <About />
     </main>
   )
 }
