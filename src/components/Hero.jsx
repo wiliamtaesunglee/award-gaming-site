@@ -9,6 +9,7 @@ export const Hero = () => {
   const [hasClicked, setHasClicked] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [loadedVideos, setLoadedVideos] = useState(0)
+  const [currentSrc, setCurrentSrc] = useState(`/videos/hero-1.mp4`)
 
   const totalVideos = 3;
   const nextVdRef = useRef(null)
@@ -26,7 +27,19 @@ export const Hero = () => {
 
   const getVideosSrc = (index) => `videos/hero-${index}.mp4`
 
+  const getCurrentVideoSrc = (index) => {
+    return new Promise((resolve) => {
+      const videoSrc = `/videos/hero-${index}.mp4`
+      setTimeout(() => {
+        resolve(videoSrc)
+      }, 1000);
+    })
+  }
 
+  getCurrentVideoSrc(currentIndex).then(src => {
+    console.log({ src })
+    setCurrentSrc(src)
+  })
 
   useGSAP(() => {
     if (hasClicked) {
