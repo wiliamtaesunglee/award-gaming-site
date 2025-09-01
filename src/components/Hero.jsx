@@ -1,6 +1,8 @@
 import { useRef, useState } from "react"
 import { Button } from "./Button"
 import { TiLocationArrow } from "react-icons/ti"
+import { useGSAP } from "@gsap/react"
+import gsap from "gsap"
 
 export const Hero = () => {
   const [currentIndex, setCurrentIndex] = useState(1)
@@ -24,9 +26,35 @@ export const Hero = () => {
 
   const getVideosSrc = (index) => `videos/hero-${index}.mp4`
 
+
+
+  useGSAP(() => {
+    if (hasClicked) {
+      const elementId = '#next-video'
+      gsap.set(elementId, { visibility: 'visible' })
+
+      gsap.to(elementId, {
+        transformOrigin: 'center center',
+        scale: 1,
+        width: '100%',
+        height: '100%',
+        duration: 1,
+        ease: 'power1.inOut',
+        onStart: () => nextVdRef.current.play()
+      })
+
+      gsap.from('#current-video', {
+        transformOrigin: 'center center',
+        scale: 0,
+        duration: 1.5,
+        ease: 'power1.inOut'
+      })
+    }
+  }, { dependencies: [currentIndex], revertOnUpdate: true })
+
   return (
     <section className="relative h-dvh w-screen overflow-x-hidden">
-      <div id="video-frame" claasName="relative z-10 h-dvh w-screen overflow-hidden rounded-lg bg-blue-75">
+      <div id="video-frame" className="relative z-10 h-dvh w-screen overflow-hidden rounded-lg bg-blue-75">
         <div>
           <div className="mask-clip-path absolute-center absolute z-50 size-64 cursor-pointer overflow-hidden rounded-lg">
             <div className="origin-center scale-50 opacity-0 transition-all duration-500 ease-in hover:scale-100 hover:opacity-100" onClick={handleMiniVdClick}>
