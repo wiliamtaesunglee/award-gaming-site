@@ -34,13 +34,16 @@ export const About = () => {
           Welcome to Zentry
         </h2>
 
-        <div className="mt-5 text-center text-4xl uppercase leading-[0.8] md:text-[6rem]">
-          <p>
-            Disc<b>o</b>ver the world's <br /> l<b>a</b>rgest shared adventure
-          </p>
+        <AnimatedTitle
+          title={"Disc<b>o</b>ver the world's <br />l<b>a</b>rgest shared adventure"}
+          containerClass="mt-5 !text-black text-center"
+        />
+
+        <div className="about-subtext">
+          <p>The Game of Games begins-your life, now an epic MMORG</p>
+          <p>Zentry unites every player from countless games and platforms</p>
         </div>
 
-        <AnimatedTitle />
       </div>
 
       <div className="h-dvh w-screen" id="clip">
