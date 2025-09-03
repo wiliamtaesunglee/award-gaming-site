@@ -12,7 +12,7 @@ export const AnimatedTitle = ({ title, containerClass }) => {
           trigger: contRef.current,
           start: '100 bottom',
           end: 'center bottom',
-          toggleActions: 'play none none revere'
+          toggleActions: 'play none none reverse'
         }
       })
 
@@ -20,7 +20,7 @@ export const AnimatedTitle = ({ title, containerClass }) => {
         opacity: 1,
         transform: 'translate3d(0,0,0) rotateY(0deg) rotateX(0deg)',
         ease: 'power2.inOut',
-        stagger: 0.02,
+        stagger: 0.1,
       })
 
       return () => ctx.revert()
