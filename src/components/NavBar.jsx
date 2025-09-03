@@ -39,11 +39,11 @@ export const NavBar = () => {
       setIsNavVisible(false)
       ref.current.classList.add('floating-nav')
     } else if (currentScrollY < lastScrollY) {
-      setIsNavVisible(false)
+      setIsNavVisible(true)
       ref.current.classList.add('floating-nav')
     }
 
-    setLastScrollY(true)
+    setLastScrollY(currentScrollY)
   }, [currentScrollY, lastScrollY])
 
 

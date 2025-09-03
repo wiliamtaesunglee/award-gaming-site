@@ -2,6 +2,7 @@ export const Button = ({
   id,
   title,
   leftIcon,
+  rightIcon,
   containerClass
 }) => {
   return (
@@ -23,6 +24,7 @@ export const Button = ({
     >
       {leftIcon}
       {title}
+      {rightIcon}
     </button>
   )
 }
